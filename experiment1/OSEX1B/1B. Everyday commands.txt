@@ -1,0 +1,53 @@
+1B. Everyday commands
+date
+cal
+who
+whoami
+echo "Hello OS"
+clear
+history
+wc -l notes/report.txt
+sort notes/report.txt
+grep -n Shell notes/report.txt
+find . -name "*.txt"
+Try each command in the table inside ~/os-lab/s1. Commands that produce no visible output are usually successful if they return exit status 0.
+who lists recorded login sessions; whoami identifies the effective account. grep searches file contents; find searches directory entries. history and clear do not delete ordinary files.
+Redirection and pipes
+cd ~/os-lab/s1
+date > log.txt
+echo "Session 1 Completed" >> log.txt
+cat log.txt
+wc -l < log.txt
+grep -n Shell notes/report.txt | wc -l
+ls missing-file.txt 2> error.txt
+cat error.txt
+> truncates or creates a file; >> appends. < feeds input from a file; | passes standard output to the next command. 2> redirects standard error. Ensure missing-file.txt does not exist for the error test.
+OUTPUT(SCREENSHOT):
+Sample outputs are provided for reference. Record the actual output from your own Linux terminal and insert your screenshot in the space provided.
+Navigation
+Sample output:
+/home/student/os-lab/s1
+/home/student/os-lab/s1/notes
+backup  notes
+/
+Use cd .. (space required) to move to the parent directory.
+File operations
+Sample cat output:
+Linux
+Shell
+OS
+The rm -i step prompts for confirmation; enter y only for the intended disposable backup file.
+Sample output: cat and more display Linux, Shell, OS (one per line); head displays Linux and Shell; tail displays OS. Press Space to advance more and q to quit if it stays open.
+Miscellaneous commands
+Command	Purpose / expected observation
+date	Example: Tue Dec 22 10:30:00 IST 2026
+cal	Displays a monthly calendar (if installed)
+who	Example: student pts/0 2026-12-22 10:00; may be empty
+whoami	Example: student
+echo "Hello OS"	Prints Hello OS
+clear	Clears the visible terminal
+history	Bash command history in an interactive shell
+wc -l notes/report.txt	3 notes/report.txt
+sort notes/report.txt	Linux, OS, Shell in order (typical locale)
+grep -n Shell notes/report.txt	2:Shell
+find . -name "*.txt"	Example: ./notes/report.txt (matching paths may vary)
