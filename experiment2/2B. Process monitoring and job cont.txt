@@ -1,0 +1,51 @@
+2B. Process monitoring and job control:
+
+A process is a program in execution, identified by a process ID (PID). ps gives a snapshot; top gives a live view. Shell job control tracks jobs started by that interactive shell.
+PID identifies a running process; jobs uses a shell-local job number such as %1. These are not the same identifier.
+ps
+ps -f
+top
+Observe PID, CPU and memory columns in top; press q to quit. Do the following in the same interactive Bash terminal, not inside a script.
+sleep 120 &
+jobpid=$!
+ps -p "$jobpid"
+jobs -l
+fg
+While sleep is in the foreground, press Ctrl+Z to suspend it. Then enter:
+jobs
+bg
+jobs
+kill "$jobpid"
+wait "$jobpid"
+jobs
+
+
+Shell script: automatic file backup:
+mkdir -p ~/os-lab/s2/script-lab
+cd ~/os-lab/s2/script-lab
+touch a.txt b.txt
+nano backup.sh
+Enter the following script (also supplied in the code package). Save with Ctrl+O, Enter; exit with Ctrl+X.
+#!/usr/bin/env bash
+set -u
+mkdir -p backup || exit 1
+count=0
+for file in *.txt; do
+    [ -f "$file" ] || continue
+    if [ -e "backup/$file" ]; then
+        printf 'Skipped: %s (exists)\n' "$file"
+    elif cp -- "$file" backup/; then
+        printf 'Copied: %s\n' "$file"
+        count=$((count + 1))
+    else
+        printf 'Copy failed: %s\n' "$file" >&2
+        exit 1
+    fi
+done
+printf 'Files copied: %d\n' "$count"
+chmod u+x backup.sh
+./backup.sh
+ls backup
+./backup.sh
+count stores the number of copies; for iterates through matching names; [ -f ] selects regular files; if/elif/else decides what to do. "$file" preserves spaces. $? can be inspected immediately after a command to check its status.
+
